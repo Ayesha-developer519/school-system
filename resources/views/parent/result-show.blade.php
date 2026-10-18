@@ -12,6 +12,12 @@
         <a href="{{ route('parent.results.index', $student->id) }}" class="btn btn-outline-secondary btn-sm">Back</a>
     </div>
 
+    @if ($results->isNotEmpty())
+        <div class="mb-4">
+            @include('partials.class-position')
+        </div>
+    @endif
+
     <div class="card border-0 shadow-sm">
         <div class="card-body p-0">
             @if ($results->isEmpty())

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Attendance;
 use App\Models\Student;
 use App\Models\ClassRoom;
+use App\Services\AttendanceAlert;
 
 class AttendanceController extends Controller
 {
@@ -131,5 +132,15 @@ class AttendanceController extends Controller
             'date' => $date,
             'records' => $records,
         ]);
+    }
+
+    // Admin: kam attendance wale students ka page
+    public function adminAlerts()
+    {
+        $students = AttendanceAlert::lowStudents();
+        $threshold = AttendanceAlert::threshold();
+        $minDays = AttendanceAlert::minDays();
+
+        return view('admin.attendance.alerts', compact('students', 'threshold', 'minDays'));
     }
 }

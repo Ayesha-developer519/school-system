@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             ResultSeeder::class,
             AttendanceSeeder::class,
             FeePaymentSeeder::class,
+            AnnouncementSeeder::class,
         ]);
     }
 }

@@ -88,6 +88,18 @@ class ResultController extends Controller
         $exam->load(['classRoom.students.user', 'classRoom.subjects']);
         $results = Result::where('exam_id', $exam->id)->get()->groupBy('student_id');
 
-        return view('admin.exams.results', compact('exam', 'results'));
+        $ranking = \App\Services\ClassRanking::forExam($exam);
+
+        // Pehle position wale (1, 2, 3...), phir jin ki position nahi, roll number ke hisab se
+        $students = $exam->classRoom->students
+            ->sort(function ($a, $b) use ($ranking) {
+                $rankA = $ranking->get($a->id)['rank'] ?? PHP_INT_MAX;
+                $rankB = $ranking->get($b->id)['rank'] ?? PHP_INT_MAX;
+
+                return [$rankA, $a->roll_number] <=> [$rankB, $b->roll_number];
+            })
+            ->values();
+
+        return view('admin.exams.results', compact('exam', 'results', 'ranking', 'students'));
     }
 }

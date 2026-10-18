@@ -4,9 +4,14 @@
 
 @section('content')
 
-    <div class="mb-4">
-        <h5 class="fw-bold mb-1">Attendance</h5>
-        <p class="text-muted small mb-0">Select a class to view its attendance records</p>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h5 class="fw-bold mb-1">Attendance</h5>
+            <p class="text-muted small mb-0">Select a class to view its attendance records</p>
+        </div>
+        <a href="{{ route('admin.attendance.alerts') }}" class="btn btn-sm" style="background:#1a9c6d;color:#fff;">
+            <i class="bi bi-exclamation-triangle"></i> Low Attendance Alerts
+        </a>
     </div>
 
     <div class="row g-3">

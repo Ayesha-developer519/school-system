@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schedule;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\StudentController;
@@ -13,8 +14,12 @@ use App\Http\Controllers\ResultController;
 use App\Http\Controllers\FeeStructureController;
 use App\Http\Controllers\FeePaymentController;
 use App\Http\Controllers\ParentController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\AnnouncementController;
 
 
+//home
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 
 // Auth Routes
@@ -57,6 +62,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('/admin/attendance', [AttendanceController::class, 'adminIndex'])->name('admin.attendance.index');
     Route::get('/admin/attendance/class/{classRoom}', [AttendanceController::class, 'adminByClass'])->name('admin.attendance.by-class');
+    Route::get('/admin/attendance/alerts', [AttendanceController::class, 'adminAlerts'])->name('admin.attendance.alerts');
 
     Route::get('/admin/subjects', [SubjectController::class, 'index'])->name('subjects.index');
     Route::get('/admin/subjects/class/{classRoom}', [SubjectController::class, 'byClass'])->name('subjects.by-class');
@@ -83,6 +89,14 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/fee-payments/class/{classRoom}', [FeePaymentController::class, 'byClass'])->name('fee-payments.by-class');
     Route::post('/admin/fee-payments', [FeePaymentController::class, 'store'])->name('fee-payments.store');
     Route::get('/admin/fee-payments/student/{student}', [FeePaymentController::class, 'show'])->name('fee-payments.show');
+    Route::get('/admin/fee-payments/overdue', [FeePaymentController::class, 'overdue'])->name('fee-payments.overdue');
+
+    Route::get('/admin/announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
+    Route::get('/admin/announcements/create', [AnnouncementController::class, 'create'])->name('announcements.create');
+    Route::post('/admin/announcements', [AnnouncementController::class, 'store'])->name('announcements.store');
+    Route::get('/admin/announcements/{announcement}/edit', [AnnouncementController::class, 'edit'])->name('announcements.edit');
+    Route::put('/admin/announcements/{announcement}', [AnnouncementController::class, 'update'])->name('announcements.update');
+    Route::delete('/admin/announcements/{announcement}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
 });
 
 // Teacher Routes
@@ -120,3 +134,5 @@ Route::middleware(['auth', 'role:parent'])->group(function () {
     Route::get('/parent/children/{student}/results/{exam}', [ParentController::class, 'resultShow'])->name('parent.results.show');
     Route::get('/parent/children/{student}/fees', [ParentController::class, 'fees'])->name('parent.fees');
 });
+
+Schedule::command('fees:mark-overdue')->dailyAt('00:30');

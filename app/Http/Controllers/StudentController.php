@@ -195,7 +195,9 @@ class StudentController extends Controller
         $totalMax = $results->sum('total_marks');
         $overallPercentage = $totalMax > 0 ? round(($totalObtained / $totalMax) * 100, 1) : null;
 
-        return view('student.result-show', compact('exam', 'results', 'overallPercentage'));
+        $position = \App\Services\ClassRanking::positionFor($exam, $student->id);
+
+        return view('student.result-show', compact('exam', 'results', 'overallPercentage', 'position'));
     }
 
     // Student: apni fee status dekhna

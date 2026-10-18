@@ -24,8 +24,17 @@
 
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="text-muted small">Attendance</span>
-                                <span class="fw-semibold">{{ $summary['attendancePercentage'] }}%</span>
+                                <span class="fw-semibold {{ $summary['attendanceLow'] ? 'text-danger' : '' }}">
+                                    {{ $summary['attendancePercentage'] }}%
+                                    @if ($summary['attendanceLow'])
+                                        <span class="badge bg-danger ms-1">Low</span>
+                                    @endif
+                                </span>
                             </div>
+                            @if ($summary['attendanceLow'])
+                                <div class="small text-danger mb-2">Below the required {{ $attendanceThreshold }}%</div>
+                            @endif
+
                             <div class="d-flex justify-content-between mb-3">
                                 <span class="text-muted small">Latest Fee Status</span>
                                 <span class="badge {{ $summary['feeStatus'] == 'paid' ? 'bg-success' : ($summary['feeStatus'] == 'pending' ? 'bg-warning text-dark' : 'bg-danger') }}">
@@ -40,5 +49,9 @@
             @endforeach
         </div>
     @endif
+
+    <div class="mt-4">
+        @include('partials.announcements')
+    </div>
 
 @endsection

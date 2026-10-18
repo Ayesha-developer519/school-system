@@ -13,9 +13,14 @@
             <h5 class="fw-bold mb-1">Fee Payments</h5>
             <p class="text-muted small mb-0">Select a class to manage its fee payments</p>
         </div>
-        <a href="{{ route('fee-structures.index') }}" class="btn btn-outline-secondary btn-sm">
-            <i class="bi bi-gear"></i> Fee Structure
-        </a>
+        <div class="d-flex gap-2">
+            <a href="{{ route('fee-payments.overdue') }}" class="btn btn-sm" style="background:#dc3545;color:#fff;">
+                <i class="bi bi-exclamation-circle"></i> Overdue Fees
+            </a>
+            <a href="{{ route('fee-structures.index') }}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-gear"></i> Fee Structure
+            </a>
+        </div>
     </div>
 
     <div class="row g-3">

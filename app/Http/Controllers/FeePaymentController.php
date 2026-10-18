@@ -61,4 +61,25 @@ class FeePaymentController extends Controller
 
         return view('admin.fee-payments.show', compact('student'));
     }
+
+    public function overdue()
+    {
+        $payments = FeePayment::with('student.user', 'student.classRoom.feeStructure')
+            ->where('status', 'overdue')
+            ->get()
+            ->map(function ($payment) {
+                $monthlyFee = $payment->student->classRoom->feeStructure->amount ?? 0;
+                $payment->setAttribute('remaining', max($monthlyFee - $payment->amount_paid, 0));
+                return $payment;
+            })
+            ->sortByDesc('remaining')
+            ->values();
+
+        $totalRemaining = $payments->sum('remaining');
+
+        $dueDay = min((int) config('school.fee_overdue.due_day', 10), 28);
+        $dueDayLabel = now()->startOfMonth()->day($dueDay)->format('jS');
+
+        return view('admin.fee-payments.overdue', compact('payments', 'totalRemaining', 'dueDayLabel'));
+    }
 }

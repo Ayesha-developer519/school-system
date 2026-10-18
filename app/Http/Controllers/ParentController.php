@@ -60,7 +60,9 @@ class ParentController extends Controller
         $totalMax = $results->sum('total_marks');
         $overallPercentage = $totalMax > 0 ? round(($totalObtained / $totalMax) * 100, 1) : null;
 
-        return view('parent.result-show', compact('student', 'exam', 'results', 'overallPercentage'));
+        $position = \App\Services\ClassRanking::positionFor($exam, $student->id);
+
+        return view('parent.result-show', compact('student', 'exam', 'results', 'overallPercentage', 'position'));
     }
 
     // Bachay ki fee status
