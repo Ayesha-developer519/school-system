@@ -13,6 +13,7 @@ use App\Models\FeePayment;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 class StudentController extends Controller
 {
@@ -41,7 +42,7 @@ class StudentController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:6',
+            'password' => ['required', Password::defaults()],
             'class_id' => 'required|exists:classes,id',
             'roll_number' => [
                 'required',

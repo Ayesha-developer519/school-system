@@ -22,14 +22,6 @@ use App\Http\Controllers\AnnouncementController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 
-// Auth Routes
-Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
-
-Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
-
-Route::post('/logout', [AuthController::class, 'logout']);
 
 // Admin Routes
 Route::middleware(['auth', 'role:admin'])->group(function () {

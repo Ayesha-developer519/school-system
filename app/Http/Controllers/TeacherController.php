@@ -8,6 +8,7 @@ use App\Models\Teacher;
 use App\Models\ClassRoom;    
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rules\Password;
 
 class TeacherController extends Controller
 {
@@ -28,7 +29,7 @@ class TeacherController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:6',
+            'password' => ['required', Password::defaults()],
             'qualification' => 'nullable|string|max:255',
             'subject_specialization' => 'nullable|string|max:255',
             'joining_date' => 'required|date',

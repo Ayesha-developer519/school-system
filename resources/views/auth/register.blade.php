@@ -117,10 +117,9 @@
                         </div>
                     @endif
 
-                    <form method="POST" action="{{ route('register.submit') }}">
+                    <form method="POST" action="{{ route('register') }}">
                         @csrf
 
-                        <input type="hidden" name="role" value="parent">
                         <div class="mb-3">
                             <label class="form-label small text-muted">Child's Invite Code</label>
                             <input type="text" name="invite_code" class="form-control" value="{{ old('invite_code') }}"  required>
