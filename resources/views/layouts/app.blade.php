@@ -141,8 +141,13 @@
     </div>
     <nav class="nav flex-column mt-3">
         @include('layouts.sidebar-' . auth()->user()->role)
+        <a href="{{ route('account.password') }}"
+        class="btn btn-sm btn-outline-secondary mt-2 ms-4 align-self-start">
+            <i class="bi bi-key"></i> Change Password
+        </a>
     </nav>
 </div>
+    
 
 <div class="main-content">
     <div class="topbar">

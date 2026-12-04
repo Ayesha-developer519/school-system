@@ -66,6 +66,7 @@ class StudentController extends Controller
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
                 'role' => 'student',
+                'must_change_password' => true,
             ]);
 
             

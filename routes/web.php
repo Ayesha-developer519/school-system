@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schedule;
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\ClassController;
@@ -20,6 +19,11 @@ use App\Http\Controllers\AnnouncementController;
 
 //home
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+
+Route::middleware('auth')->group(function () {
+    Route::view('/account/password', 'auth.change-password')->name('account.password');
+});
 
 
 

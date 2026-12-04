@@ -46,6 +46,7 @@
                             style="right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #888;"
                             onclick="togglePassword('password', 'password-icon')"></i>
                         </div>
+                        <p class="text-muted small mt-1 mb-0">At least 8 characters with upper and lower case letters and a number. The user must change it at first login.</p>
                     </div>
                 </div>
 

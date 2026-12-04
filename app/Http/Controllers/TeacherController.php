@@ -43,6 +43,7 @@ class TeacherController extends Controller
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
                 'role' => 'teacher',
+                'must_change_password' => true,
             ]);
 
             $teacher = Teacher::create([
