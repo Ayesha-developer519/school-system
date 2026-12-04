@@ -36,7 +36,7 @@ class StudentController extends Controller
         return view('admin.students.create', compact('classes'));
     }
 
-    // Naya student save karna
+    // Naya student save karna (invite code Student model khud banata hai)
     public function store(Request $request)
     {
         $request->validate([
@@ -60,7 +60,7 @@ class StudentController extends Controller
             'roll_number.unique' => 'This roll number is already taken in the selected class.',
         ]);
 
-        DB::transaction(function () use ($request) {
+        $student = DB::transaction(function () use ($request) {
             $user = User::create([
                 'name' => $request->name,
                 'email' => $request->email,
@@ -69,14 +69,7 @@ class StudentController extends Controller
                 'must_change_password' => true,
             ]);
 
-            
-            // Unique invite code generate karna
-            do {
-                $inviteCode = 'SMS-' . strtoupper(\Illuminate\Support\Str::random(6));
-            } while (Student::where('invite_code', $inviteCode)->exists());
-
-
-            Student::create([
+            return Student::create([
                 'user_id' => $user->id,
                 'class_id' => $request->class_id,
                 'roll_number' => $request->roll_number,
@@ -88,10 +81,11 @@ class StudentController extends Controller
             ]);
         });
 
-        return redirect()->route('students.index')->with('success', 'Student added successfully.');
+        return redirect()->route('students.by-class', $student->class_id)
+            ->with('success', "Student added successfully. Parent invite code: {$student->invite_code}");
     }
 
-    //show the student  
+    // Student ki poori detail dekhna
     public function show(Student $student)
     {
         $student->load(['user', 'classRoom']);
@@ -146,12 +140,25 @@ class StudentController extends Controller
             'admission_date' => $request->admission_date,
         ]);
 
-        return redirect()->route('students.index')->with('success', 'Student updated successfully.');
+        return redirect()->route('students.by-class', $student->class_id)
+            ->with('success', 'Student updated successfully.');
+    }
+
+    // Student delete karna (users aur students dono tables se)
+    public function destroy(Student $student)
+    {
+        $classId = $student->class_id;
+        $userId = $student->user_id;
+
+        $student->delete();
+        User::where('id', $userId)->delete();
+
+        return redirect()->route('students.by-class', $classId)
+            ->with('success', 'Student deleted successfully.');
     }
 
 
-
-    //student portal methods
+    // ---------- Student portal methods ----------
 
     // Student: apni attendance history dekhna
     public function myAttendance()
@@ -169,12 +176,12 @@ class StudentController extends Controller
         return view('student.attendance', compact('records', 'percentage', 'totalDays', 'presentDays'));
     }
 
-    // Student: apne exams ki list
+    // Student: apne exams ki list (sirf admission ke baad ke)
     public function myResultsIndex()
     {
         $student = auth()->user()->student;
 
-        $exams = Exam::where('class_id', $student->class_id)->latest('exam_date')->get();
+        $exams = Exam::forStudent($student)->latest('exam_date')->get();
 
         return view('student.results-index', compact('exams'));
     }
@@ -184,9 +191,8 @@ class StudentController extends Controller
     {
         $student = auth()->user()->student;
 
-        if ($exam->class_id != $student->class_id) {
-            abort(403, 'This exam does not belong to your class.');
-        }
+        // Apni class ka aur admission ke baad ka exam hi khule, URL mein ID badal kar bhi nahi
+        abort_unless(Exam::forStudent($student)->whereKey($exam->id)->exists(), 404);
 
         $results = Result::where('exam_id', $exam->id)
             ->where('student_id', $student->id)
@@ -214,5 +220,4 @@ class StudentController extends Controller
 
         return view('student.fees', compact('student', 'payments'));
     }
-
 }
